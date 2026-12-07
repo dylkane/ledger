@@ -1,0 +1,12 @@
+[workspace]
+members = ["crates/fincore", "src-tauri"]
+resolver = "2"
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+
+[profile.dev.package."*"]
+opt-level = 2

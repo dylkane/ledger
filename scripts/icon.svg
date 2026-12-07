@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="0.55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="190" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="420" rx="190" fill="url(#shine)"/>
+  <!-- donut chart -->
+  <g transform="translate(512 512)">
+    <circle r="230" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="92"/>
+    <circle r="230" fill="none" stroke="#ffffff" stroke-width="92" stroke-dasharray="620 1445" transform="rotate(-90)" stroke-linecap="butt"/>
+    <circle r="230" fill="none" stroke="#fde68a" stroke-width="92" stroke-dasharray="330 1445" stroke-dashoffset="-640" transform="rotate(-90)"/>
+    <circle r="230" fill="none" stroke="#a7f3d0" stroke-width="92" stroke-dasharray="230 1445" stroke-dashoffset="-990" transform="rotate(-90)"/>
+    <text x="0" y="62" text-anchor="middle" font-family="-apple-system, Helvetica Neue, Arial" font-weight="800" font-size="190" fill="#ffffff">$</text>
+  </g>
+</svg>

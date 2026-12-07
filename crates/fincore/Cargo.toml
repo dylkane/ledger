@@ -1,0 +1,32 @@
+[package]
+name = "fincore"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "devserver"
+path = "src/bin/devserver.rs"
+
+[[bin]]
+name = "ledgerctl"
+path = "src/bin/ledgerctl.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+rusqlite = { version = "0.37", features = ["bundled", "backup"] }
+ureq = { version = "3", features = ["json"] }
+rust_xlsxwriter = "0.90"
+csv = "1"
+tiny_http = "0.12"
+pdf-extract = "0.9"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"

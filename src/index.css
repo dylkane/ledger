@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e7e9ee;
+  --color-canvas: #f6f7f9;
+  --color-accent: #4f46e5;
+  --color-good: #059669;
+  --color-bad: #dc2626;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+input,
+textarea,
+[contenteditable],
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfd4dc;
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.field {
+  @apply w-full rounded-lg border border-line bg-white px-2.5 py-1.5 text-[13px] outline-none transition focus:border-indigo-400 focus:ring-3 focus:ring-indigo-100;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-[13px] font-medium text-slate-700 shadow-xs transition hover:bg-slate-50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+}
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-indigo-500 active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-1 text-[13px] font-medium text-slate-600 transition hover:bg-slate-100 disabled:opacity-50;
+}
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-[13px] font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-50;
+}
+
+.card {
+  @apply rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)];
+}
+
+.label {
+  @apply mb-1 block text-[11px] font-semibold tracking-wide text-slate-500 uppercase;
+}
+
+.prose-ledger p {
+  margin: 0 0 0.7em;
+}
+.prose-ledger ul,
+.prose-ledger ol {
+  margin: 0 0 0.8em;
+  padding-left: 1.3em;
+}
+.prose-ledger ul {
+  list-style: disc;
+}
+.prose-ledger ol {
+  list-style: decimal;
+}
+.prose-ledger li {
+  margin: 0.15em 0;
+}
+.prose-ledger h1,
+.prose-ledger h2,
+.prose-ledger h3 {
+  font-weight: 700;
+  margin: 1em 0 0.4em;
+}
+.prose-ledger h2 {
+  font-size: 15px;
+}
+.prose-ledger h3 {
+  font-size: 14px;
+}
+.prose-ledger table {
+  border-collapse: collapse;
+  margin: 0.6em 0 1em;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.prose-ledger th,
+.prose-ledger td {
+  border: 1px solid var(--color-line);
+  padding: 4px 9px;
+  text-align: left;
+}
+.prose-ledger th {
+  background: #f8fafc;
+  font-weight: 600;
+}
+.prose-ledger code {
+  background: #f1f5f9;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.prose-ledger strong {
+  font-weight: 650;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop-in {
+  animation: pop-in 0.18s ease-out;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -20vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx), 110vh, 0) rotate(var(--rot));
+    opacity: 0.9;
+  }
+}

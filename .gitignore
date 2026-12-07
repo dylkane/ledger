@@ -1,0 +1,22 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/
+*.log
+.DS_Store
+
+# Test artifacts and scratch data: may contain real financial data
+test-results/
+playwright-report/
+.data/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+tsconfig.tsbuildinfo
+
+# Tests against your own real data, and anything that may hold secrets
+e2e-private/
+.env
+.env.*
+*.zip

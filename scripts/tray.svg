@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
+  <g transform="translate(22 22)">
+    <circle r="14" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="6"/>
+    <circle r="14" fill="none" stroke="#000" stroke-width="6" stroke-dasharray="52 88" transform="rotate(-90)"/>
+  </g>
+</svg>
