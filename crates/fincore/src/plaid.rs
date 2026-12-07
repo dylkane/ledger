@@ -711,11 +711,20 @@ pub fn list_items(conn: &Connection) -> Result<Value> {
 /// starts update mode to repair a broken connection or pick new accounts.
 pub fn create_link(core: &Core, conn: &Connection, item_id: Option<String>) -> Result<Value> {
     let client = Client::from_db(core, conn)?;
+    // Plaid expects one id per end user; installs sharing a Plaid account must not share it.
+    let user_id = match accounts::get_setting(conn, "plaid_user_id")?.as_str() {
+        Some(id) if !id.is_empty() => id.to_string(),
+        _ => {
+            let id = uuid::Uuid::new_v4().to_string();
+            accounts::set_setting(conn, "plaid_user_id", &json!(id))?;
+            id
+        }
+    };
     let mut body = json!({
         "client_name": "Ledger",
         "language": "en",
         "country_codes": ["US"],
-        "user": {"client_user_id": "ledger-owner"},
+        "user": {"client_user_id": user_id},
         "hosted_link": {},
     });
     if let Some(id) = &item_id {
